@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "functions": {
+    "api/create.js": { "memory": 128, "maxDuration": 15 },
+    "api/status.js":  { "memory": 128, "maxDuration": 15 }
+  }
+}

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TikTok Bónus - Programa de Recompensas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',sans-serif;background:#f0f0f0;min-height:100vh}
+.app{max-width:430px;margin:0 auto;background:#fff;min-height:100vh;position:relative;overflow:hidden}
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+:root{--pink:#FF3A61;--yellow:#F9FD5A;--dark:#1a1a1a}
+
+/* HEADER */
+.header{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid #f0f0f0}
+.hback{display:flex;align-items:center;justify-content:center;width:36px;height:36px;cursor:pointer}
+.header-right{display:flex;align-items:center;gap:8px}
+.bal-pill{background:#fff;border:1px solid #E5E7EB;border-radius:999px;height:32px;display:flex;align-items:center;padding:0 12px 0 4px;gap:6px}
+.coin{width:24px;height:24px;background:var(--pink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--yellow)}
+.bal-pill .amt{font-weight:700;font-size:14px;color:var(--dark)}
+.bal-pill .lev{font-size:12px;font-weight:600;color:var(--pink)}
+.tick-pill{border:1px solid #E5E7EB;border-radius:999px;height:32px;display:flex;align-items:center;padding:0 12px;gap:4px;font-size:14px;font-weight:500;color:var(--dark)}
+
+/* HOME */
+.hero{background:var(--pink);padding:20px 20px 24px;position:relative;overflow:hidden}
+.hero-date{color:rgba(255,255,255,0.9);font-size:11px;font-weight:600;letter-spacing:0.05em;margin-bottom:6px;text-transform:uppercase}
+.hero-title{font-size:26px;font-weight:900;line-height:1.1;color:#fff;max-width:180px}
+.hero-title span{color:var(--yellow)}
+.hero-sub{color:#fff;font-size:13px;line-height:1.4;margin-top:12px;font-weight:500;max-width:210px}
+.hero-cards{height:110px;margin-top:32px;display:flex;align-items:flex-end;justify-content:space-between;position:relative;z-index:10}
+.hcard{width:72px;height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:36px;box-shadow:0 4px 10px rgba(0,0,0,0.1);background:var(--yellow)}
+.hcard-icon{width:50px;height:50px;border-radius:50%;border:3px solid var(--pink);background:var(--pink);display:flex;align-items:center;justify-content:center}
+.hcard-val{color:#1a1a1a;font-weight:800;font-size:14px;margin-top:6px}
+.hero-actions{background:var(--pink);padding:0 20px 20px}
+.btn-res{width:100%;height:52px;background:var(--yellow);color:#1a1a1a;font-weight:800;font-size:17px;border-radius:999px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:16px;transition:transform 0.1s}
+.btn-res:active{transform:scale(0.98)}
+.inv{margin-top:20px;text-align:center;color:#fff;font-size:13px}
+.inv strong{color:var(--yellow);text-decoration:underline;cursor:pointer;font-weight:700}
+.sec-pink{background:var(--pink);padding:24px 20px;border-top:1px dashed rgba(255,255,255,0.3)}
+.sec-title{color:#fff;font-size:18px;font-weight:900;margin-bottom:16px}
+.sec-txt{color:#fff;font-size:13px;font-weight:500;line-height:1.4}
+.earned{color:var(--yellow);font-weight:700;font-size:13px;margin-top:4px}
+.divdr{width:100%;border-top:1px dotted rgba(255,255,255,0.2);margin:20px 0}
+.comp-row{display:flex;align-items:flex-start;justify-content:space-between}
+.badge-done{background:rgba(0,0,0,0.3);color:#fff;font-size:11px;font-weight:700;padding:6px 16px;border-radius:999px;white-space:nowrap;margin-left:12px;flex-shrink:0}
+.prog-track{margin-top:40px;padding:0 8px;position:relative}
+.prog-line{position:absolute;top:38px;left:24px;right:24px;height:3px;background:var(--yellow);border-radius:999px}
+.prog-steps{display:flex;align-items:center;justify-content:space-between;position:relative}
+.prog-step{display:flex;flex-direction:column;align-items:center}
+.step-lbl{background:rgba(255,255,255,0.2);font-size:9px;padding:2px 8px;border-radius:999px;color:#fff;margin-bottom:8px;font-weight:500}
+.step-dot{background:var(--yellow);border:2px solid var(--yellow);width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:10}
+.step-val{color:var(--yellow);font-weight:900;font-size:11px;margin-top:8px}
+.act-sec{background:var(--pink);padding:24px 20px}
+.act-list{display:flex;flex-direction:column;gap:12px}
+.act-item{display:flex;align-items:flex-start;gap:10px}
+.act-chk{width:20px;height:20px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.act-txt{color:#fff;font-size:13px;line-height:1.4;font-weight:500}
+.act-note{color:rgba(255,255,255,0.8);font-size:12px;line-height:1.5;margin-top:20px;font-weight:500}
+.faq-lnk{text-align:center;color:rgba(255,255,255,0.8);font-size:12px;font-weight:500;padding:32px 0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;border-top:1px dashed rgba(255,255,255,0.3)}
+
+/* POPUP */
+.pop-ov{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.4);backdrop-filter:blur(12px);transition:opacity 0.3s}
+.pop-ov.hidden{display:none}
+.pop-box{display:flex;flex-direction:column;align-items:center;max-width:320px;width:85%;border-radius:32px;padding:32px;background:rgba(37,37,37,0.85)}
+.pop-coin{width:80px;height:80px;background:var(--yellow);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:var(--pink)}
+.pop-title{color:#fff;font-size:24px;font-weight:800;margin-top:24px}
+.pop-txt{color:rgba(255,255,255,0.9);text-align:center;font-size:14px;margin-top:8px;line-height:1.5}
+.pop-btn{margin-top:32px;width:100%;padding:14px;background:var(--pink);color:#fff;font-weight:700;font-size:15px;border-radius:12px;border:none;cursor:pointer}
+
+/* CONFIRMAR SAQUE */
+.conf-hero{background:var(--pink);padding:20px}
+.conf-hero-top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.conf-icon{width:44px;height:44px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center}
+.conf-hero-txt h2{color:#fff;font-size:20px;font-weight:900}
+.conf-hero-txt p{color:rgba(255,255,255,0.85);font-size:13px;font-weight:500}
+.conf-amt-card{background:rgba(255,255,255,0.15);border-radius:16px;padding:20px;margin-bottom:16px}
+.conf-amt-lbl{color:rgba(255,255,255,0.8);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em}
+.conf-amt-val{color:var(--yellow);font-size:42px;font-weight:900;line-height:1.1}
+.conf-amt-sub{color:rgba(255,255,255,0.7);font-size:12px;margin-top:4px}
+.form-sec{padding:20px 16px}
+.flbl{font-size:13px;font-weight:600;color:#555;margin-bottom:8px;display:block}
+.finp{width:100%;height:48px;border:1.5px solid #E5E7EB;border-radius:12px;padding:0 16px;font-size:15px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s;background:#fff;color:#1a1a1a}
+.finp:focus{border-color:var(--pink)}
+.finp.err{border-color:#ff4444}
+.fgrp{margin-bottom:16px}
+.ferr{color:#ff4444;font-size:12px;margin-top:5px;display:none}
+.ferr.show{display:block}
+.fee-card{background:#FFF8E1;border:1.5px solid #FFD54F;border-radius:16px;padding:16px;margin-bottom:20px}
+.fee-ttl{font-size:14px;font-weight:700;color:#7B5800;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.fee-txt{font-size:13px;color:#7B5800;line-height:1.5}
+.fee-amt{font-size:20px;font-weight:900;color:#7B5800;margin-top:8px}
+.btn-pagar{width:100%;height:56px;background:var(--pink);color:#fff;font-weight:800;font-size:17px;border-radius:16px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;transition:transform 0.1s}
+.btn-pagar:active{transform:scale(0.98)}
+.btn-pagar:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+.btn-volt{width:100%;height:48px;background:#f5f5f5;color:#999;font-weight:600;font-size:15px;border-radius:16px;border:none;cursor:pointer}
+
+/* MODAL MB WAY */
+.mbw-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,0.55)}
+.mbw-modal.hidden{display:none}
+.mbw-box{background:#fff;border-radius:24px 24px 0 0;padding:28px 20px 48px;width:100%;max-width:430px;position:relative}
+.mbw-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:#f5f5f5;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mbw-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.mbw-logo{width:52px;height:52px;border-radius:14px;background:#E0047C;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;letter-spacing:-0.3px;line-height:1.2;flex-shrink:0}
+.mbw-ttl{font-size:20px;font-weight:800;color:#1a1a1a}
+.mbw-sub{font-size:13px;color:#777;margin-top:2px}
+
+/* Estados do modal */
+.st-loading{text-align:center;padding:30px 0}
+.spin{display:inline-block;animation:spin 1s linear infinite;font-size:32px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.st-pending{display:none}
+.amt-big{font-size:38px;font-weight:900;color:#1a1a1a;letter-spacing:-1px;text-align:center}
+.amt-sub{font-size:13px;color:#777;margin-top:4px;text-align:center;margin-bottom:20px}
+.phone-display{background:#f8f8f8;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.phone-lbl{font-size:12px;color:#999;font-weight:600;text-transform:uppercase;letter-spacing:0.04em}
+.phone-val{font-size:16px;font-weight:700;color:#1a1a1a;margin-top:2px}
+.phone-ico{width:40px;height:40px;border-radius:10px;background:#E0047C;display:flex;align-items:center;justify-content:center}
+.mbw-instr{font-size:14px;color:#555;line-height:1.5;text-align:center;margin-bottom:20px}
+.mbw-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.mbw-step{display:flex;align-items:center;gap:12px;background:#f9f9f9;border-radius:12px;padding:12px 14px}
+.mbw-snum{width:24px;height:24px;border-radius:50%;background:#E0047C;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mbw-stxt{font-size:13px;color:#444;line-height:1.4}
+.mbw-stxt strong{font-weight:700;color:#1a1a1a}
+.mbw-timer{text-align:center;margin-bottom:20px}
+.mbw-timer-lbl{font-size:12px;color:#999;margin-bottom:6px}
+.mbw-timer-val{font-size:28px;font-weight:900;color:#1a1a1a;font-variant-numeric:tabular-nums;letter-spacing:0.05em}
+.mbw-timer-val.urgent{color:var(--pink)}
+.mbw-check{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:#1565C0;font-weight:600;margin-bottom:16px}
+.btn-cancel{width:100%;height:48px;background:#f5f5f5;color:#999;font-weight:600;font-size:15px;border-radius:12px;border:none;cursor:pointer}
+
+.st-error{display:none;text-align:center;padding:20px 0}
+.err-ico{font-size:48px;margin-bottom:16px}
+.err-ttl{font-size:18px;font-weight:700;color:#1a1a1a;margin-bottom:8px}
+.err-msg{font-size:14px;color:#666;margin-bottom:24px;line-height:1.5}
+.btn-err{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 32px;background:var(--pink);color:#fff;font-weight:700;font-size:15px;border-radius:12px;border:none;cursor:pointer}
+
+/* SUCESSO */
+.suc-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px)}
+.suc-modal.hidden{display:none}
+.suc-box{background:#fff;border-radius:24px;padding:36px 24px;max-width:320px;width:88%;text-align:center}
+.suc-ico{width:80px;height:80px;border-radius:50%;background:#E8F5E9;margin:0 auto 20px;display:flex;align-items:center;justify-content:center}
+.suc-ttl{font-size:24px;font-weight:900;color:#1a1a1a;margin-bottom:8px}
+.suc-amt{font-size:36px;font-weight:900;color:#2E7D32;margin:12px 0}
+.suc-txt{font-size:14px;color:#666;line-height:1.5;margin-bottom:28px}
+.btn-suc{width:100%;height:52px;background:var(--pink);color:#fff;font-weight:700;font-size:16px;border-radius:14px;border:none;cursor:pointer}
+
+/* BACK REDIRECT */
+.back-hero{background:var(--pink);padding:40px 20px;text-align:center}
+.back-ico{width:80px;height:80px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.back-ttl{color:#fff;font-size:24px;font-weight:900;line-height:1.2}
+.back-sub{color:rgba(255,255,255,0.85);font-size:15px;margin-top:12px;font-weight:500;line-height:1.4}
+.back-body{padding:24px 20px}
+.bwarn{background:#FFF3CD;border:1.5px solid #FFD54F;border-radius:16px;padding:20px;margin-bottom:24px}
+.bwarn-ttl{font-size:15px;font-weight:700;color:#7B5800;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.bwarn-txt{font-size:13px;color:#7B5800;line-height:1.5}
+.cntbox{background:#1a1a1a;border-radius:16px;padding:20px;text-align:center;margin-bottom:24px}
+.cnt-lbl{color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px}
+.cnt-val{color:var(--yellow);font-size:36px;font-weight:900;letter-spacing:0.1em}
+.bsteps{margin-bottom:24px}
+.bstep{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.bstep-n{width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bstep-ttl{font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:2px}
+.bstep-dsc{font-size:13px;color:#666;line-height:1.4}
+.btn-bconf{width:100%;height:56px;background:var(--pink);color:#fff;font-weight:800;font-size:17px;border-radius:16px;border:none;cursor:pointer;margin-bottom:12px;transition:transform 0.1s}
+.btn-bconf:active{transform:scale(0.98)}
+.btn-bleave{width:100%;height:48px;background:#f5f5f5;color:#999;font-weight:600;font-size:15px;border-radius:16px;border:none;cursor:pointer}
+
+/* TOAST */
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:9999;opacity:0;transition:opacity 0.3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ======================================================
+     PÁGINA 1: HOME
+====================================================== -->
+<div class="page active" id="page-home">
+
+  <!-- Popup inicial -->
+  <div class="pop-ov" id="popup">
+    <div class="pop-box">
+      <div class="pop-coin">P</div>
+      <p class="pop-title">Parabéns!</p>
+      <p class="pop-txt">Mandaste muito bem como utilizador ativo na plataforma. O teu envolvimento foi reconhecido e a tua recompensa já está disponível.</p>
+      <button class="pop-btn" onclick="closePopup()">Continuar</button>
+    </div>
+  </div>
+
+  <div class="header">
+    <div class="hback">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="m15 18-6-6 6-6"/></svg>
+    </div>
+    <div class="header-right">
+      <div class="bal-pill">
+        <div class="coin">P</div>
+        <span class="amt">2.800</span>
+        <span class="lev">Levantar</span>
+      </div>
+      <div class="tick-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+        0
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:16px">
+    <div style="border-radius:24px;overflow:hidden;background:var(--pink)">
+
+      <div class="hero">
+        <div style="position:relative;z-index:10">
+          <p class="hero-date">24 de fev - 10 de mar</p>
+          <h1 class="hero-title">Parabéns! Garantiste <span>€ 2.800</span></h1>
+          <p class="hero-sub">A tua Mega Recompensa foi conquistada com sucesso.</p>
+        </div>
+        <div style="position:absolute;top:-8px;right:0;width:150px;z-index:5;pointer-events:none">
+          <svg viewBox="0 0 150 150" width="150" height="150" xmlns="http://www.w3.org/2000/svg" style="opacity:0.9">
+            <rect x="30" y="10" width="90" height="130" rx="16" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+            <rect x="38" y="22" width="74" height="100" rx="8" fill="rgba(255,255,255,0.1)"/>
+            <circle cx="75" cy="72" r="26" fill="#F9FD5A"/>
+            <text x="75" y="80" text-anchor="middle" font-size="26" font-weight="900" fill="#FF3A61" font-family="Inter,sans-serif">P</text>
+            <circle cx="95" cy="50" r="16" fill="#FF3A61"/>
+            <text x="95" y="56" text-anchor="middle" font-size="14" font-weight="900" fill="#F9FD5A" font-family="Inter,sans-serif">€</text>
+          </svg>
+        </div>
+        <div class="hero-cards">
+          <div class="hcard"><div class="hcard-icon"><svg viewBox="0 0 24 24" fill="#F9FD5A" width="30" height="30"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div><span class="hcard-val">€280</span></div>
+          <div class="hcard"><div class="hcard-icon"><svg viewBox="0 0 24 24" fill="#F9FD5A" width="30" height="30"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div><span class="hcard-val">€280</span></div>
+          <div class="hcard"><div class="hcard-icon"><svg viewBox="0 0 24 24" fill="#F9FD5A" width="30" height="30"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div><span class="hcard-val">€280</span></div>
+          <div class="hcard"><div class="hcard-icon"><svg viewBox="0 0 24 24" fill="#F9FD5A" width="30" height="30"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div><span class="hcard-val">€280</span></div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn-res" onclick="navigate('confirmar-saque')">Resgatar recompensa</button>
+        <p class="inv">Código de convite: <strong onclick="copyCod()">JN869241770351 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" style="display:inline;vertical-align:middle;margin-left:2px"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></strong></p>
+      </div>
+
+      <div class="act-sec">
+        <h2 class="sec-title">Resumo da tua atividade na plataforma</h2>
+        <p class="sec-txt" style="margin-bottom:20px">Parabéns! Por seres um utilizador ativo na plataforma, estás a ser recompensado com base no teu envolvimento contínuo.</p>
+        <div class="act-list">
+          <div class="act-item"><div class="act-chk"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3A61" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" width="11" height="11"><path d="M20 6 9 17l-5-5"/></svg></div><span class="act-txt">Mais de 100 vídeos partilhados com amigos</span></div>
+          <div class="act-item"><div class="act-chk"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3A61" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" width="11" height="11"><path d="M20 6 9 17l-5-5"/></svg></div><span class="act-txt">Mais de 250 horas vistas na plataforma</span></div>
+          <div class="act-item"><div class="act-chk"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3A61" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" width="11" height="11"><path d="M20 6 9 17l-5-5"/></svg></div><span class="act-txt">Mais de 420 anúncios visualizados</span></div>
+          <div class="act-item"><div class="act-chk"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3A61" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" width="11" height="11"><path d="M20 6 9 17l-5-5"/></svg></div><span class="act-txt">Mais de 1.000 vídeos com gosto</span></div>
+          <div class="act-item"><div class="act-chk"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3A61" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" width="11" height="11"><path d="M20 6 9 17l-5-5"/></svg></div><span class="act-txt">7 dias consecutivos a aceder diariamente</span></div>
+          <div class="act-item"><div class="act-chk"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3A61" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" width="11" height="11"><path d="M20 6 9 17l-5-5"/></svg></div><span class="act-txt">Atividade consistente validada durante todo o período da campanha</span></div>
+        </div>
+        <p class="act-note">Estas ações confirmam que todos os critérios exigidos pela campanha foram integralmente cumpridos.</p>
+      </div>
+
+      <div class="sec-pink">
+        <h2 class="sec-title">Como obtiveste € 280</h2>
+        <p class="sec-txt">1. Partilhaste o teu link e os teus amigos descarregaram o TikTok, registaram-se e inseriram o teu código de convite.</p>
+        <p class="earned">€ 10 recebidos</p>
+        <div class="divdr"></div>
+        <div class="comp-row">
+          <div>
+            <p class="sec-txt">2. Os teus amigos viram 30 minutos de vídeos por dia durante o período completo.</p>
+            <p class="earned">€ 270 recebidos</p>
+          </div>
+          <span class="badge-done">Concluído</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-line"></div>
+          <div class="prog-steps">
+            <div class="prog-step"><span class="step-lbl">3 dias</span><div class="step-dot"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3A61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" width="10" height="10"><path d="M20 6 9 17l-5-5"/></svg></div><span class="step-val">+€ 20</span></div>
+            <div class="prog-step"><span class="step-lbl">7 dias</span><div class="step-dot"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3A61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" width="10" height="10"><path d="M20 6 9 17l-5-5"/></svg></div><span class="step-val">+€ 50</span></div>
+            <div class="prog-step"><span class="step-lbl">14 dias</span><div class="step-dot"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3A61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" width="10" height="10"><path d="M20 6 9 17l-5-5"/></svg></div><span class="step-val">+€ 200</span></div>
+          </div>
+        </div>
+        <div class="faq-lnk">Ver detalhes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     PÁGINA 2: CONFIRMAR SAQUE
+====================================================== -->
+<div class="page" id="page-confirmar-saque">
+  <div class="header">
+    <div class="hback" onclick="navigate('back-redirect')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="m15 18-6-6 6-6"/></svg>
+    </div>
+    <div style="font-size:17px;font-weight:700;color:#1a1a1a">Confirmar levantamento</div>
+    <div style="width:36px"></div>
+  </div>
+
+  <div class="conf-hero">
+    <div class="conf-hero-top">
+      <div class="conf-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FF3A61" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div class="conf-hero-txt">
+        <h2>Levantamento disponível</h2>
+        <p>O teu saldo está pronto para ser transferido</p>
+      </div>
+    </div>
+    <div class="conf-amt-card">
+      <p class="conf-amt-lbl">Valor a receber</p>
+      <p class="conf-amt-val">€ 2.800,00</p>
+      <p class="conf-amt-sub">Taxa de processamento única: € 12,97</p>
+    </div>
+  </div>
+
+  <div class="form-sec">
+    <div class="fgrp">
+      <label class="flbl">Nome completo</label>
+      <input type="text" class="finp" id="f-nome" placeholder="O teu nome completo" autocomplete="name">
+      <p class="ferr" id="e-nome">Por favor insere o teu nome completo</p>
+    </div>
+
+    <div class="fgrp">
+      <label class="flbl">Número de telemóvel (MB Way)</label>
+      <div style="display:flex;gap:8px">
+        <div style="height:48px;border:1.5px solid #E5E7EB;border-radius:12px;padding:0 12px;display:flex;align-items:center;gap:6px;background:#f9f9f9;font-size:15px;font-weight:600;color:#555;white-space:nowrap;flex-shrink:0">🇵🇹 +351</div>
+        <input type="tel" class="finp" id="f-tel" placeholder="912 345 678" maxlength="9" inputmode="numeric" style="flex:1">
+      </div>
+      <p class="ferr" id="e-tel">Número inválido — deve ter 9 dígitos (ex: 912345678)</p>
+    </div>
+
+    <div class="fee-card">
+      <p class="fee-ttl">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+        Taxa de processamento obrigatória
+      </p>
+      <p class="fee-txt">Para libertar o teu saldo de <strong>€ 2.800,00</strong>, é necessário pagar uma taxa única de processamento bancário:</p>
+      <p class="fee-amt">€ 12,97</p>
+    </div>
+
+    <button class="btn-pagar" id="btn-main" onclick="iniciarPagamento()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Pagar com MB Way — € 12,97
+    </button>
+    <button class="btn-volt" onclick="navigate('back-redirect')">Voltar</button>
+  </div>
+</div>
+
+<!-- ======================================================
+     MODAL MB WAY
+====================================================== -->
+<div class="mbw-modal hidden" id="mbw-modal">
+  <div class="mbw-box">
+    <button class="mbw-close" onclick="cancelar()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+
+    <div class="mbw-head">
+      <div class="mbw-logo">MB<br>Way</div>
+      <div>
+        <p class="mbw-ttl">Pagamento MB Way</p>
+        <p class="mbw-sub" id="mbw-sub">A processar...</p>
+      </div>
+    </div>
+
+    <!-- loading -->
+    <div class="st-loading" id="st-load">
+      <div class="spin">⏳</div>
+      <p style="margin-top:16px;color:#555;font-size:14px">A enviar pedido para o teu telemóvel...</p>
+    </div>
+
+    <!-- pending -->
+    <div class="st-pending" id="st-pend">
+      <p class="amt-big">€ 12,97</p>
+      <p class="amt-sub">Taxa de processamento bancário</p>
+
+      <div class="phone-display">
+        <div>
+          <p class="phone-lbl">Telemóvel MB Way</p>
+          <p class="phone-val" id="disp-phone">+351 9XX XXX XXX</p>
+        </div>
+        <div class="phone-ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+        </div>
+      </div>
+
+      <p class="mbw-instr">Abre a app <strong>MB Way</strong> no teu telemóvel e aceita o pedido de pagamento de <strong>€ 12,97</strong> que chegou agora.</p>
+
+      <div class="mbw-steps">
+        <div class="mbw-step"><div class="mbw-snum">1</div><p class="mbw-stxt">Abre a app <strong>MB Way</strong> no telemóvel</p></div>
+        <div class="mbw-step"><div class="mbw-snum">2</div><p class="mbw-stxt">Vai a <strong>Pagamentos</strong> e aceita o pedido</p></div>
+        <div class="mbw-step"><div class="mbw-snum">3</div><p class="mbw-stxt">Confirma com o teu <strong>PIN MB Way</strong></p></div>
+      </div>
+
+      <div class="mbw-timer">
+        <p class="mbw-timer-lbl">Expira em</p>
+        <p class="mbw-timer-val" id="mbw-cnt">04:00</p>
+      </div>
+
+      <div class="mbw-check">
+        <span class="spin" style="font-size:18px">⟳</span>
+        <span>A verificar pagamento automaticamente...</span>
+      </div>
+
+      <button class="btn-cancel" onclick="cancelar()">Cancelar pagamento</button>
+    </div>
+
+    <!-- erro -->
+    <div class="st-error" id="st-err">
+      <div class="err-ico">❌</div>
+      <p class="err-ttl">Ocorreu um erro</p>
+      <p class="err-msg" id="err-msg-txt">Não foi possível criar o pagamento. Verifica os teus dados e tenta novamente.</p>
+      <button class="btn-err" onclick="cancelar()">Fechar e tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     MODAL SUCESSO
+====================================================== -->
+<div class="suc-modal hidden" id="suc-modal">
+  <div class="suc-box">
+    <div class="suc-ico">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <p class="suc-ttl">Pagamento Confirmado! 🎉</p>
+    <p class="suc-amt">€ 2.800,00</p>
+    <p class="suc-txt">O teu saldo de <strong>€ 2.800,00</strong> foi liberado com sucesso! A transferência será processada nas próximas <strong>24 horas</strong>.</p>
+    <button class="btn-suc" onclick="document.getElementById('suc-modal').classList.add('hidden')">Fechar</button>
+  </div>
+</div>
+
+<!-- ======================================================
+     PÁGINA 3: BACK REDIRECT
+====================================================== -->
+<div class="page" id="page-back-redirect">
+  <div class="header">
+    <div class="hback" onclick="navigate('confirmar-saque')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="m15 18-6-6 6-6"/></svg>
+    </div>
+    <div style="font-size:17px;font-weight:700;color:#1a1a1a">Atenção!</div>
+    <div style="width:36px"></div>
+  </div>
+
+  <div class="back-hero">
+    <div class="back-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+    </div>
+    <h1 class="back-ttl">Tens a certeza que queres desistir?</h1>
+    <p class="back-sub">O teu saldo de <strong style="color:var(--yellow)">€ 2.800,00</strong> será perdido se saíres sem concluir o levantamento.</p>
+  </div>
+
+  <div class="back-body">
+    <div class="bwarn">
+      <p class="bwarn-ttl">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F9A825" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" style="flex-shrink:0"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+        Recompensa em risco!
+      </p>
+      <p class="bwarn-txt">Se saíres agora, a tua recompensa de €2.800 será cancelada e o teu saldo será zerado. O prazo para resgate expira em breve.</p>
+    </div>
+
+    <div class="cntbox">
+      <p class="cnt-lbl">Tempo restante para resgatar</p>
+      <p class="cnt-val" id="back-cnt">14:59</p>
+    </div>
+
+    <div class="bsteps">
+      <div class="bstep">
+        <div class="bstep-n">1</div>
+        <div><p class="bstep-ttl">Paga a taxa de € 12,97 via MB Way</p><p class="bstep-dsc">Taxa única de processamento bancário para libertar o teu saldo.</p></div>
+      </div>
+      <div class="bstep">
+        <div class="bstep-n">2</div>
+        <div><p class="bstep-ttl">Recebe € 2.800,00</p><p class="bstep-dsc">O montante é transferido diretamente para a tua conta em 24h.</p></div>
+      </div>
+      <div class="bstep">
+        <div class="bstep-n">3</div>
+        <div><p class="bstep-ttl">Confirmação por e-mail</p><p class="bstep-dsc">Receberás um comprovativo da transferência no teu e-mail.</p></div>
+      </div>
+    </div>
+
+    <button class="btn-bconf" onclick="navigate('confirmar-saque')">Sim, quero receber € 2.800,00</button>
+    <button class="btn-bleave" onclick="navigate('home')">Desistir e perder o saldo</button>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── ENDPOINTS PHP PROXY ─────────────────────────────────
+// Estes ficheiros PHP ficam na mesma pasta que o index.html
+var WAYMB = {
+  CREATE: '/api/create',
+  STATUS: '/api/status'
+};
+
+// ─── ESTADO ──────────────────────────────────────────────
+var ps = { txId: null, polling: null, countdown: null, secs: 240 };
+
+// ─── NAVEGAÇÃO ───────────────────────────────────────────
+function navigate(pg) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  var el = document.getElementById('page-' + pg);
+  if (el) { el.classList.add('active'); window.scrollTo(0,0); }
+}
+
+// ─── POPUP INICIAL ───────────────────────────────────────
+function closePopup() {
+  var p = document.getElementById('popup');
+  p.style.opacity = '0';
+  setTimeout(function(){ p.classList.add('hidden'); }, 300);
+  try { sessionStorage.setItem('ps','1'); } catch(e){}
+}
+try { if (sessionStorage.getItem('ps')==='1') document.getElementById('popup').classList.add('hidden'); } catch(e){}
+
+// ─── COPIAR CÓDIGO ───────────────────────────────────────
+function copyCod() {
+  try { navigator.clipboard.writeText('JN869241770351'); } catch(e){}
+  toast('Código copiado! ✓');
+}
+
+// ─── VALIDAÇÃO ───────────────────────────────────────────
+function validar() {
+  var ok = true;
+  function chk(id, errId, fn) {
+    var v = document.getElementById(id).value.trim();
+    var er = document.getElementById(errId);
+    var ip = document.getElementById(id);
+    if (fn(v)) { er.classList.remove('show'); ip.classList.remove('err'); }
+    else { er.classList.add('show'); ip.classList.add('err'); ok = false; }
+    return v;
+  }
+  chk('f-nome', 'e-nome', function(v){ return v.length >= 3; });
+  chk('f-tel',  'e-tel',  function(v){ return /^9\d{8}$/.test(v.replace(/\s/g,'')); });
+  return ok;
+}
+
+// ─── INICIAR PAGAMENTO ───────────────────────────────────
+async function iniciarPagamento() {
+  if (!validar()) return;
+
+  var nome  = document.getElementById('f-nome').value.trim();
+  var tel   = document.getElementById('f-tel').value.replace(/\s/g,'');
+  var telFmt = '+351' + tel;
+
+  // Mostrar no display do modal
+  document.getElementById('disp-phone').textContent = '+351 ' + tel.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3');
+
+  // Abrir modal em loading
+  document.getElementById('mbw-modal').classList.remove('hidden');
+  document.getElementById('mbw-sub').textContent = 'A enviar pedido de pagamento...';
+  setEstado('load');
+
+  var btn = document.getElementById('btn-main');
+  btn.disabled = true;
+
+  try {
+    var res = await fetch(WAYMB.CREATE, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nome:  nome,
+        phone: telFmt
+      })
+    });
+
+    var data = await res.json();
+
+    if ((data.statusCode === 200 || res.ok) && (data.transactionID || data.id)) {
+      ps.txId = data.transactionID || data.id;
+      document.getElementById('mbw-sub').textContent = 'Pedido enviado! Verifica o teu telemóvel.';
+      setEstado('pend');
+      startCountdown();
+      startPolling();
+    } else {
+      setErro(data.message || 'Não foi possível criar o pagamento. Verifica os teus dados e tenta novamente.');
+    }
+  } catch(e) {
+    setErro('Erro de ligação. Verifica a tua internet e tenta novamente.');
+  }
+
+  btn.disabled = false;
+}
+
+// ─── POLLING (verificar estado a cada 5s) ────────────────
+function startPolling() {
+  clearInterval(ps.polling);
+  ps.polling = setInterval(checkPay, 5000);
+}
+
+async function checkPay() {
+  if (!ps.txId) return;
+  try {
+    var res = await fetch(WAYMB.STATUS, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: ps.txId })
+    });
+    var data = await res.json();
+    if (data.status === 'COMPLETED') {
+      stopAll();
+      document.getElementById('mbw-modal').classList.add('hidden');
+      document.getElementById('suc-modal').classList.remove('hidden');
+    } else if (data.status === 'DECLINED') {
+      stopAll();
+      setErro('Pagamento recusado pela app MB Way. Verifica se tens saldo suficiente e tenta novamente.');
+    }
+  } catch(e) { /* falha silenciosa, tenta na próxima */ }
+}
+
+// ─── COUNTDOWN ───────────────────────────────────────────
+function startCountdown() {
+  ps.secs = 240;
+  clearInterval(ps.countdown);
+  updateCnt();
+  ps.countdown = setInterval(function() {
+    if (ps.secs > 0) ps.secs--;
+    updateCnt();
+    if (ps.secs === 0) { stopAll(); setErro('O tempo para aceitar o pagamento expirou. Fecha e tenta novamente.'); }
+  }, 1000);
+}
+
+function updateCnt() {
+  var m = Math.floor(ps.secs/60), s = ps.secs%60;
+  var txt = (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  var el = document.getElementById('mbw-cnt');
+  if (el) { el.textContent = txt; el.classList.toggle('urgent', ps.secs <= 60); }
+}
+
+// ─── CANCELAR ────────────────────────────────────────────
+function cancelar() { stopAll(); document.getElementById('mbw-modal').classList.add('hidden'); }
+function stopAll() { clearInterval(ps.polling); clearInterval(ps.countdown); ps.txId = null; }
+
+// ─── ESTADOS MODAL ───────────────────────────────────────
+function setEstado(s) {
+  document.getElementById('st-load').style.display = s==='load' ? 'block' : 'none';
+  document.getElementById('st-pend').style.display = s==='pend' ? 'block' : 'none';
+  document.getElementById('st-err').style.display  = s==='err'  ? 'block' : 'none';
+}
+function setErro(msg) { document.getElementById('err-msg-txt').textContent = msg; setEstado('err'); }
+
+// ─── BACK COUNTDOWN ──────────────────────────────────────
+(function(){
+  var s = 14*60+59;
+  setInterval(function(){
+    if(s>0)s--;
+    var el = document.getElementById('back-cnt');
+    if(el){ var m=Math.floor(s/60),sec=s%60; el.textContent=(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec; }
+  }, 1000);
+})();
+
+// ─── TOAST ───────────────────────────────────────────────
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2500);
+}
+</script>
+</body>
+</html>
